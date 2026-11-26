@@ -69,6 +69,14 @@ section {
 }
 
 /* ===== Header ===== */
+/* Two columns: the site name takes only its own width, the menu takes the rest */
+header .container {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
 header {
     position: sticky;
     top: 0;
@@ -78,8 +86,6 @@ header {
 }
 
 .site-name {
-    display: inline-block;
-    margin-right: 48px;
     font-family: "Fredericka the Great", Georgia, serif;
     font-size: 28px;
     font-weight: normal;
@@ -99,29 +105,27 @@ header .site-name {
 }
 
 /* ===== Navigation ===== */
-nav {
-    display: inline-block;
+/* Four columns, one for each menu link. Grid also removes the bullet points */
+nav ul {
+    display: grid;
+    grid-template-columns: max-content max-content max-content max-content;
+    gap: 28px;
 }
 
 nav li {
-    /* Remove bullet points from list items and remove */
-    /* line breaks */
-    display: inline-block;
-
-    margin-right: 28px;
+    list-style: none;
 }
 
 /* ===== Home banner ===== */
+/* Two columns: 5 parts for the text, 6 parts for the covers */
 .home-hero {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 24px;
+    align-items: center;
     background-color: #d7c9b8;
     border-radius: 12px;
     padding: 48px 32px;
-}
-
-.hero-text {
-    display: inline-block;
-    vertical-align: middle;
-    width: 46%;
 }
 
 .hero-text h1 {
@@ -133,18 +137,16 @@ nav li {
     margin-bottom: 24px;
 }
 
+/* Three equal columns, one for each cover */
 .hero-books {
-    display: inline-block;
-    vertical-align: middle;
-    width: 52%;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
 }
 
 .hero-books img {
-    display: inline-block;
-    width: 30%;
+    width: 100%;
     height: auto;
-    margin: 0 1%;
     padding: 8px;
     background-color: #f5f1ea;
     border: 1px solid #d7c9b8;
@@ -161,21 +163,30 @@ nav li {
 }
 
 /* ===== Book cards ===== */
+/* Home page shows 4 cards in a row */
+#featured-books {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+/* Books page shows 3 cards in a row */
+#book-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+/* Inside a card: cover on the left, details on the right */
 .card {
-    display: inline-block;
-    vertical-align: top;
-    width: 32%;
-    min-height: 175px;
-    margin: 0 0.8% 16px 0;
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 12px;
+    align-items: start;
     padding: 10px;
     background-color: #ffffff;
     border: 1px solid #d7c9b8;
     border-radius: 8px;
-}
-
-#featured-books .card {
-    width: 24%;
-    margin-right: 0.5%;
 }
 
 .card:hover {
@@ -183,18 +194,9 @@ nav li {
 }
 
 .card img {
-    display: inline-block;
-    vertical-align: top;
-    width: 40%;
+    width: 100%;
     height: auto;
     border-radius: 4px;
-}
-
-.card-body {
-    display: inline-block;
-    vertical-align: top;
-    width: 55%;
-    padding-left: 8px;
 }
 
 .card-body p {
@@ -227,10 +229,15 @@ nav li {
 
 /* ===== Book details page ===== */
 /* book.js will put .book-cover and .book-info inside #book-details */
+/* Two equal columns: cover on the left, details on the right */
+#book-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
 .book-cover {
-    display: inline-block;
-    vertical-align: top;
-    width: 45%;
     padding: 32px;
     background-color: #ffffff;
     border: 1px solid #d7c9b8;
@@ -241,13 +248,6 @@ nav li {
 .book-cover img {
     width: 80%;
     height: auto;
-}
-
-.book-info {
-    display: inline-block;
-    vertical-align: top;
-    width: 53%;
-    padding-left: 32px;
 }
 
 .book-info h2 {
@@ -266,14 +266,15 @@ nav li {
 }
 
 /* ===== Sidebar layout ===== */
-.book-column {
-    float: left;
-    width: 70%;
+/* Two columns: books get 7 parts of the width, categories get 3 parts */
+.books-layout {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    gap: 24px;
+    align-items: start;
 }
 
 .sidebar {
-    float: right;
-    width: 28%;
     margin-bottom: 24px;
     padding: 16px;
     background-color: #ffffff;
@@ -348,6 +349,12 @@ select {
     font-size: 16px;
 }
 
+/* The small quantity boxes in the cart table */
+.quantity-input {
+    width: 80px;
+    margin-bottom: 0;
+}
+
 .message {
     color: #a75f37;
     font-weight: bold;
@@ -375,7 +382,6 @@ select {
 
 /* ===== Footer ===== */
 footer {
-    clear: both;
     padding: 20px 16px;
     text-align: center;
     color: #7d5a44;
