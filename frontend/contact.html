@@ -1,0 +1,52 @@
+<!-- Contact page: a form to send us a message. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Kitab Ghar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="site-name">Kitab Ghar</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <h1>Contact us</h1>
+
+        <p id="sent-message" class="message"></p>
+
+        <form class="form-box" action="/contact" method="post">
+            <fieldset>
+                <legend>Your message</legend>
+
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit" class="btn">Send message</button>
+            </fieldset>
+        </form>
+    </main>
+
+    <footer>
+        <p>Kitab Ghar - A Web Technologies course project</p>
+    </footer>
+</body>
+</html>

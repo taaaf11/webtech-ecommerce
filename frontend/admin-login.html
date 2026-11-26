@@ -1,0 +1,49 @@
+<!-- Admin login page: username and password form. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin login - Kitab Ghar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="site-name">Kitab Ghar</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <h1>Admin login</h1>
+
+        <p id="login-error" class="message"></p>
+
+        <form class="form-box" action="/admin/login" method="post">
+            <fieldset>
+                <legend>Login details</legend>
+
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit" class="btn">Log in</button>
+            </fieldset>
+        </form>
+    </main>
+
+    <footer>
+        <p>Kitab Ghar - A Web Technologies course project</p>
+    </footer>
+</body>
+</html>

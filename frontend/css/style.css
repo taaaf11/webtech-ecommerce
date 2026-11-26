@@ -1,0 +1,383 @@
+/* This file styles every page of the website. */
+
+/* Fonts from Google Fonts: Fredericka the Great for large headings, Quicksand for other text */
+@import url("https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Quicksand:wght@500;700&display=swap");
+
+/* ===== Basics ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f1ea;
+    color: #4a342a;
+    font-family: Quicksand, Arial, sans-serif;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Fredericka the Great", Georgia, serif;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+h2 {
+    font-size: 28px;
+}
+
+h3 {
+    font-family: Quicksand, Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: #7d5a44;
+}
+
+a:hover {
+    color: #a75f37;
+}
+
+section {
+    margin-bottom: 24px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.page {
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+/* ===== Header ===== */
+header {
+    position: sticky;
+    top: 0;
+    background-color: #f5f1ea;
+    border-bottom: 1px solid #d7c9b8;
+    padding: 18px 0;
+}
+
+.site-name {
+    display: inline-block;
+    margin-right: 48px;
+    font-family: "Fredericka the Great", Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+header a {
+    color: #4a342a;
+    text-decoration: none;
+}
+
+header a:hover {
+    color: #a75f37;
+}
+
+header .site-name {
+    color: #7d5a44;
+}
+
+/* ===== Navigation ===== */
+nav {
+    display: inline-block;
+}
+
+nav li {
+    /* Remove bullet points from list items and remove */
+    /* line breaks */
+    display: inline-block;
+
+    margin-right: 28px;
+}
+
+/* ===== Home banner ===== */
+.home-hero {
+    background-color: #d7c9b8;
+    border-radius: 12px;
+    padding: 48px 32px;
+}
+
+.hero-text {
+    display: inline-block;
+    vertical-align: middle;
+    width: 46%;
+}
+
+.hero-text h1 {
+    font-size: 56px;
+}
+
+.hero-text p {
+    color: #4a342a;
+    margin-bottom: 24px;
+}
+
+.hero-books {
+    display: inline-block;
+    vertical-align: middle;
+    width: 52%;
+    text-align: center;
+}
+
+.hero-books img {
+    display: inline-block;
+    width: 30%;
+    height: auto;
+    margin: 0 1%;
+    padding: 8px;
+    background-color: #f5f1ea;
+    border: 1px solid #d7c9b8;
+    border-radius: 8px;
+}
+
+/* ===== Thank-you box ===== */
+.hero {
+    background-color: #ffffff;
+    border: 1px solid #d7c9b8;
+    border-radius: 12px;
+    padding: 48px 16px;
+    text-align: center;
+}
+
+/* ===== Book cards ===== */
+.card {
+    display: inline-block;
+    vertical-align: top;
+    width: 32%;
+    min-height: 175px;
+    margin: 0 0.8% 16px 0;
+    padding: 10px;
+    background-color: #ffffff;
+    border: 1px solid #d7c9b8;
+    border-radius: 8px;
+}
+
+#featured-books .card {
+    width: 24%;
+    margin-right: 0.5%;
+}
+
+.card:hover {
+    border-color: #a75f37;
+}
+
+.card img {
+    display: inline-block;
+    vertical-align: top;
+    width: 40%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.card-body {
+    display: inline-block;
+    vertical-align: top;
+    width: 55%;
+    padding-left: 8px;
+}
+
+.card-body p {
+    margin-bottom: 6px;
+}
+
+.card .btn {
+    padding: 6px 10px;
+    background-color: #ffffff;
+    color: #4a342a;
+    border: 1px solid #7d5a44;
+    font-size: 14px;
+}
+
+.card .btn:hover {
+    background-color: #a75f37;
+    color: #ffffff;
+    border-color: #a75f37;
+}
+
+.author {
+    color: #7d5a44;
+    font-size: 14px;
+}
+
+.price {
+    color: #a75f37;
+    font-weight: bold;
+}
+
+/* ===== Book details page ===== */
+/* book.js will put .book-cover and .book-info inside #book-details */
+.book-cover {
+    display: inline-block;
+    vertical-align: top;
+    width: 45%;
+    padding: 32px;
+    background-color: #ffffff;
+    border: 1px solid #d7c9b8;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.book-cover img {
+    width: 80%;
+    height: auto;
+}
+
+.book-info {
+    display: inline-block;
+    vertical-align: top;
+    width: 53%;
+    padding-left: 32px;
+}
+
+.book-info h2 {
+    font-size: 48px;
+    border-bottom: 1px solid #d7c9b8;
+    padding-bottom: 16px;
+}
+
+.book-info input {
+    width: 90px;
+}
+
+.book-info .btn {
+    display: block;
+    width: 100%;
+}
+
+/* ===== Sidebar layout ===== */
+.book-column {
+    float: left;
+    width: 70%;
+}
+
+.sidebar {
+    float: right;
+    width: 28%;
+    margin-bottom: 24px;
+    padding: 16px;
+    background-color: #ffffff;
+    border: 1px solid #d7c9b8;
+    border-radius: 8px;
+}
+
+.sidebar li {
+    list-style: none;
+    margin-bottom: 8px;
+}
+
+/* ===== Tables ===== */
+table {
+    width: 100%;
+    margin-bottom: 16px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+th,
+td {
+    border: 1px solid #d7c9b8;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    color: #7d5a44;
+}
+
+.total {
+    color: #a75f37;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ===== Forms ===== */
+.form-box {
+    max-width: 600px;
+    margin-top: 16px;
+}
+
+fieldset {
+    background-color: #ffffff;
+    border: 1px solid #d7c9b8;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+legend {
+    padding: 0 8px;
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 8px;
+    color: #4a342a;
+    background-color: #f5f1ea;
+    border: 1px solid #d7c9b8;
+    border-radius: 6px;
+    font-family: Quicksand, Arial, sans-serif;
+    font-size: 16px;
+}
+
+.message {
+    color: #a75f37;
+    font-weight: bold;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #7d5a44;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-family: Quicksand, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #a75f37;
+    color: #ffffff;
+}
+
+/* ===== Footer ===== */
+footer {
+    clear: both;
+    padding: 20px 16px;
+    text-align: center;
+    color: #7d5a44;
+    border-top: 1px solid #d7c9b8;
+}

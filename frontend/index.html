@@ -1,0 +1,51 @@
+<!-- Home page: welcome banner and featured books. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Kitab Ghar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="site-name">Kitab Ghar</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <section class="home-hero">
+            <div class="hero-text">
+                <h1>Welcome to Kitab Ghar</h1>
+                <p>Find your next favourite book.</p>
+                <a href="books.html" class="btn">Shop now</a>
+            </div>
+            <div class="hero-books">
+                <img src="images/book1.jpg" alt="Cover of The Alchemist" width="200" height="280">
+                <img src="images/book5.jpg" alt="Cover of Atomic Habits" width="200" height="280">
+                <img src="images/book8.jpg" alt="Cover of Matilda" width="200" height="280">
+            </div>
+        </section>
+
+        <section>
+            <h2>Featured books</h2>
+            <div id="featured-books">
+                <p>Loading books...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Kitab Ghar - A Web Technologies course project</p>
+    </footer>
+</body>
+</html>

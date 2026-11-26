@@ -1,0 +1,103 @@
+<!-- Admin dashboard: add books and see orders and messages. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Kitab Ghar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="site-name">Kitab Ghar</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <h1>Admin dashboard</h1>
+        <a href="/admin/logout" class="btn">Log out</a>
+
+        <p id="added-message" class="message"></p>
+
+        <section>
+            <h2>Add a new book</h2>
+            <form class="form-box" action="/admin/add-book" method="post">
+                <fieldset>
+                    <legend>Book details</legend>
+
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" required>
+
+                    <label for="author">Author</label>
+                    <input type="text" id="author" name="author" required>
+
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3"></textarea>
+
+                    <label for="price">Price (Rs.)</label>
+                    <input type="number" id="price" name="price" min="1" required>
+
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Self Help">Self Help</option>
+                        <option value="Kids">Kids</option>
+                    </select>
+
+                    <label for="image">Image file name (for example book9.jpg)</label>
+                    <input type="text" id="image" name="image" required>
+
+                    <button type="submit" class="btn">Add book</button>
+                </fieldset>
+            </form>
+        </section>
+
+        <section>
+            <h2>Orders</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Total</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-list"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Messages</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="messages-list"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Kitab Ghar - A Web Technologies course project</p>
+    </footer>
+</body>
+</html>
