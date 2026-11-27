@@ -1,4 +1,4 @@
-# This file creates a fresh database with tables, sample books and one admin.
+# This file creates a fresh database with tables, sample products and one admin.
 
 import os
 import sqlite3
@@ -18,41 +18,53 @@ def create_tables(connection):
         connection.executescript(file.read())
 
 
-# Insert 8 sample books, 2 in each category
-def add_sample_books(connection):
-    # Order of values: title, author, description, price, category, image
-    books = [
-        ("The Alchemist", "Paulo Coelho",
-         "A shepherd boy travels far from home to follow his dream.",
-         1200, "Fiction", "book1.jpg"),
-        ("To Kill a Mockingbird", "Harper Lee",
-         "A young girl learns about justice and kindness in her small town.",
-         1100, "Fiction", "book2.jpg"),
-        ("Python Crash Course", "Eric Matthes",
-         "A beginner friendly introduction to programming with Python.",
-         2500, "Programming", "book3.jpg"),
-        ("Clean Code", "Robert C. Martin",
-         "Lessons on writing code that is easy to read and maintain.",
-         2800, "Programming", "book4.jpg"),
-        ("Atomic Habits", "James Clear",
-         "How small daily habits can lead to big changes.",
-         1500, "Self Help", "book5.jpg"),
-        ("Deep Work", "Cal Newport",
-         "Advice on focusing without distraction to do better work.",
-         1300, "Self Help", "book6.jpg"),
-        ("Charlotte's Web", "E. B. White",
-         "The story of a friendship between a pig and a clever spider.",
-         900, "Kids", "book7.jpg"),
-        ("Matilda", "Roald Dahl",
-         "A brilliant little girl who loves books stands up to unkind adults.",
-         950, "Kids", "book8.jpg"),
+# Insert 12 sample products, 3 in each category
+def add_sample_products(connection):
+    # Order of values: name, description, price, category, image
+    products = [
+        ("The Alchemist",
+         "A novel by Paulo Coelho about a boy who follows his dream.",
+         12, "Books", "product1.jpg"),
+        ("Wireless Headphones",
+         "Comfortable headphones that connect without a cable.",
+         49, "Electronics", "product2.jpg"),
+        ("Cotton T-Shirt",
+         "A soft everyday T-shirt made of cotton.",
+         15, "Clothing", "product3.jpg"),
+        ("Coffee Mug",
+         "A sturdy ceramic mug for hot drinks.",
+         9, "Household", "product4.jpg"),
+        ("Atomic Habits",
+         "A book by James Clear about building small daily habits.",
+         15, "Books", "product5.jpg"),
+        ("Smart Watch",
+         "A watch that shows the time, your steps and notifications.",
+         79, "Electronics", "product6.jpg"),
+        ("Denim Jacket",
+         "A classic denim jacket for cool weather.",
+         45, "Clothing", "product7.jpg"),
+        ("Table Lamp",
+         "A warm light for your desk or bedside table.",
+         24, "Household", "product8.jpg"),
+        ("Python Crash Course",
+         "A book by Eric Matthes for learning Python.",
+         25, "Books", "product9.jpg"),
+        ("Bluetooth Speaker",
+         "A small speaker you can carry anywhere.",
+         35, "Electronics", "product10.jpg"),
+        ("Canvas Sneakers",
+         "Light canvas shoes for daily wear.",
+         38, "Clothing", "product11.jpg"),
+        ("Cooking Pot",
+         "A pot with a lid for everyday cooking.",
+         29, "Household", "product12.jpg"),
     ]
 
-    for book in books:
+    for product in products:
         connection.execute(
-            "INSERT INTO books (title, author, description, price, category, image) "
-            "VALUES (?, ?, ?, ?, ?, ?)",
-            book
+            "INSERT INTO products (name, description, price, category, image) "
+            "VALUES (?, ?, ?, ?, ?)",
+            product
         )
 
 
@@ -70,7 +82,7 @@ def create_database():
     delete_old_database()
     connection = sqlite3.connect("bookstore.db")
     create_tables(connection)
-    add_sample_books(connection)
+    add_sample_products(connection)
     add_default_admin(connection)
     connection.commit()
     connection.close()

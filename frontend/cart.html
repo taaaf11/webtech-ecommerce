@@ -1,20 +1,20 @@
-<!-- Cart page: the books the customer wants to buy. -->
+<!-- Cart page: the products the customer wants to buy. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cart - Kitab Ghar</title>
+    <title>Cart - Everyday Store</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
         <div class="container">
-            <a href="index.html" class="site-name">Kitab Ghar</a>
+            <a href="index.html" class="site-name">Everyday Store</a>
             <nav>
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="books.html">Books</a></li>
+                    <li><a href="products.html">Products</a></li>
                     <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
@@ -30,8 +30,8 @@
         <table>
             <thead>
                 <tr>
-                    <th>Cover</th>
-                    <th>Title</th>
+                    <th>Image</th>
+                    <th>Product</th>
                     <th>Price</th>
                     <th>Quantity</th>
                     <th>Subtotal</th>
@@ -41,12 +41,12 @@
             <tbody id="cart-items"></tbody>
         </table>
 
-        <p class="total">Grand total: Rs. <span id="cart-total">0</span></p>
+        <p class="total">Grand total: USD <span id="cart-total">0</span></p>
         <a href="checkout.html" class="btn">Proceed to checkout</a>
     </main>
 
     <footer>
-        <p>Kitab Ghar - A Web Technologies course project</p>
+        <p>Everyday Store - A Web Technologies course project</p>
     </footer>
     <script src="js/cart.js"></script>
     <script src="js/cart-page.js"></script>

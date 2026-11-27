@@ -1,12 +1,11 @@
--- This file creates the five tables of the bookstore database.
+-- This file creates the five tables of the store database.
 
-CREATE TABLE books (
+CREATE TABLE products (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    title       TEXT NOT NULL,
-    author      TEXT NOT NULL,
+    name        TEXT NOT NULL,
     description TEXT,
-    price       INTEGER NOT NULL,      -- price in rupees, whole number
-    category    TEXT NOT NULL,         -- 'Fiction', 'Programming', 'Self Help', 'Kids'
+    price       INTEGER NOT NULL,      -- price in US dollars, whole number
+    category    TEXT NOT NULL,         -- 'Books', 'Electronics', 'Clothing', 'Household'
     image       TEXT NOT NULL          -- file name inside frontend/images/
 );
 
@@ -21,13 +20,13 @@ CREATE TABLE orders (
 );
 
 CREATE TABLE order_items (
-    id        INTEGER PRIMARY KEY AUTOINCREMENT,
-    order_id  INTEGER NOT NULL,
-    book_id   INTEGER NOT NULL,
-    quantity  INTEGER NOT NULL,
-    price     INTEGER NOT NULL,        -- price of one book at the time of the order
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id   INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    quantity   INTEGER NOT NULL,
+    price      INTEGER NOT NULL,        -- price of one product at the time of the order
     FOREIGN KEY (order_id) REFERENCES orders(id),
-    FOREIGN KEY (book_id)  REFERENCES books(id)
+    FOREIGN KEY (product_id) REFERENCES products(id)
 );
 
 CREATE TABLE messages (

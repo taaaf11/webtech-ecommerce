@@ -69,10 +69,10 @@ section {
 }
 
 /* ===== Header ===== */
-/* Two columns: the site name takes only its own width, the menu takes the rest */
+/* Two columns: the site name takes the free space, the menu sits on the right */
 header .container {
     display: grid;
-    grid-template-columns: max-content 1fr;
+    grid-template-columns: 1fr max-content;
     gap: 48px;
     align-items: center;
 }
@@ -80,7 +80,7 @@ header .container {
 header {
     position: sticky;
     top: 0;
-    background-color: #f5f1ea;
+    background-color: #ffffff;
     border-bottom: 1px solid #d7c9b8;
     padding: 18px 0;
 }
@@ -105,7 +105,7 @@ header .site-name {
 }
 
 /* ===== Navigation ===== */
-/* Four columns, one for each menu link. Grid also removes the bullet points */
+/* Four columns, one for each menu link */
 nav ul {
     display: grid;
     grid-template-columns: max-content max-content max-content max-content;
@@ -117,40 +117,71 @@ nav li {
 }
 
 /* ===== Home banner ===== */
-/* Two columns: 5 parts for the text, 6 parts for the covers */
+/* Two equal columns: text on the left, pictures on the right */
 .home-hero {
     display: grid;
-    grid-template-columns: 5fr 6fr;
-    gap: 24px;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
     align-items: center;
     background-color: #d7c9b8;
-    border-radius: 12px;
-    padding: 48px 32px;
+    border-radius: 16px;
+    padding: 72px 40px;
 }
 
 .hero-text h1 {
-    font-size: 56px;
+    font-size: 52px;
 }
 
 .hero-text p {
-    color: #4a342a;
     margin-bottom: 24px;
+    font-size: 18px;
 }
 
-/* Three equal columns, one for each cover */
-.hero-books {
+/* Three equal columns, one for each picture */
+.hero-images {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 16px;
 }
 
-.hero-books img {
+.hero-images img {
     width: 100%;
     height: auto;
-    padding: 8px;
-    background-color: #f5f1ea;
+    border-radius: 12px;
+}
+
+/* ===== Categories on the home page ===== */
+.section-title {
+    margin-top: 32px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* Four equal columns, one for each category */
+.category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.category-card {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.category-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
     border: 1px solid #d7c9b8;
-    border-radius: 8px;
+    border-radius: 12px;
+}
+
+.category-card:hover img {
+    border-color: #a75f37;
 }
 
 /* ===== Thank-you box ===== */
@@ -162,31 +193,28 @@ nav li {
     text-align: center;
 }
 
-/* ===== Book cards ===== */
+/* ===== Product cards ===== */
 /* Home page shows 4 cards in a row */
-#featured-books {
+#featured-products {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 16px;
+    gap: 24px;
 }
 
-/* Books page shows 3 cards in a row */
-#book-list {
+/* Products page shows 3 cards in a row */
+#product-list {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 16px;
+    gap: 24px;
 }
 
-/* Inside a card: cover on the left, details on the right */
+/* A card: big picture on top, details below */
 .card {
-    display: grid;
-    grid-template-columns: 2fr 3fr;
-    gap: 12px;
-    align-items: start;
-    padding: 10px;
+    padding: 12px;
     background-color: #ffffff;
     border: 1px solid #d7c9b8;
-    border-radius: 8px;
+    border-radius: 12px;
+    text-align: center;
 }
 
 .card:hover {
@@ -194,30 +222,27 @@ nav li {
 }
 
 .card img {
+    display: block;
     width: 100%;
     height: auto;
-    border-radius: 4px;
+    margin-bottom: 12px;
+    border-radius: 8px;
 }
 
-.card-body p {
+.card h3 {
+    margin-bottom: 4px;
+}
+
+.card p {
     margin-bottom: 6px;
 }
 
 .card .btn {
-    padding: 6px 10px;
-    background-color: #ffffff;
-    color: #4a342a;
-    border: 1px solid #7d5a44;
-    font-size: 14px;
+    display: block;
+    margin-top: 10px;
 }
 
-.card .btn:hover {
-    background-color: #a75f37;
-    color: #ffffff;
-    border-color: #a75f37;
-}
-
-.author {
+.category {
     color: #7d5a44;
     font-size: 14px;
 }
@@ -227,49 +252,44 @@ nav li {
     font-weight: bold;
 }
 
-/* ===== Book details page ===== */
-/* book.js will put .book-cover and .book-info inside #book-details */
-/* Two equal columns: cover on the left, details on the right */
-#book-details {
+/* ===== Product details page ===== */
+/* product.js will put .product-image and .product-info inside #product-details */
+/* Two equal columns: picture on the left, details on the right */
+#product-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    gap: 48px;
     align-items: start;
 }
 
-.book-cover {
-    padding: 32px;
-    background-color: #ffffff;
+.product-image img {
+    display: block;
+    width: 100%;
+    height: auto;
     border: 1px solid #d7c9b8;
     border-radius: 12px;
-    text-align: center;
 }
 
-.book-cover img {
-    width: 80%;
-    height: auto;
-}
-
-.book-info h2 {
-    font-size: 48px;
+.product-info h2 {
+    font-size: 44px;
     border-bottom: 1px solid #d7c9b8;
     padding-bottom: 16px;
 }
 
-.book-info input {
+.product-info input {
     width: 90px;
 }
 
-.book-info .btn {
+.product-info .btn {
     display: block;
     width: 100%;
 }
 
 /* ===== Sidebar layout ===== */
-/* Two columns: books get 7 parts of the width, categories get 3 parts */
-.books-layout {
+/* Two columns: categories get 1 part of the width, products get 4 parts */
+.products-layout {
     display: grid;
-    grid-template-columns: 7fr 3fr;
+    grid-template-columns: 1fr 4fr;
     gap: 24px;
     align-items: start;
 }
@@ -280,6 +300,10 @@ nav li {
     background-color: #ffffff;
     border: 1px solid #d7c9b8;
     border-radius: 8px;
+}
+
+.sidebar h2 {
+    font-size: 22px;
 }
 
 .sidebar li {

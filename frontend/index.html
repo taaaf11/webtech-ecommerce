@@ -1,20 +1,20 @@
-<!-- Home page: welcome banner and featured books. -->
+<!-- Home page: welcome banner, categories and featured products. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Kitab Ghar</title>
+    <title>Home - Everyday Store</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
         <div class="container">
-            <a href="index.html" class="site-name">Kitab Ghar</a>
+            <a href="index.html" class="site-name">Everyday Store</a>
             <nav>
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="books.html">Books</a></li>
+                    <li><a href="products.html">Products</a></li>
                     <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
@@ -25,27 +25,49 @@
     <main class="container page">
         <section class="home-hero">
             <div class="hero-text">
-                <h1>Welcome to Kitab Ghar</h1>
-                <p>Find your next favourite book.</p>
-                <a href="books.html" class="btn">Shop now</a>
+                <h1>Everything you need, in one store</h1>
+                <p>Books, electronics, clothing and things for your home.</p>
+                <a href="products.html" class="btn">Shop now</a>
             </div>
-            <div class="hero-books">
-                <img src="images/book1.jpg" alt="Cover of The Alchemist" width="200" height="280">
-                <img src="images/book5.jpg" alt="Cover of Atomic Habits" width="200" height="280">
-                <img src="images/book8.jpg" alt="Cover of Matilda" width="200" height="280">
+            <div class="hero-images">
+                <img src="images/product2.jpg" alt="Wireless headphones" width="400" height="400">
+                <img src="images/product7.jpg" alt="Denim jacket" width="400" height="400">
+                <img src="images/product8.jpg" alt="Table lamp" width="400" height="400">
             </div>
         </section>
 
         <section>
-            <h2>Featured books</h2>
-            <div id="featured-books">
-                <p>Loading books...</p>
+            <h2 class="section-title">Shop by category</h2>
+            <div class="category-grid">
+                <a href="products.html?category=Books" class="category-card">
+                    <img src="images/product5.jpg" alt="A book" width="400" height="400">
+                    <span>Books</span>
+                </a>
+                <a href="products.html?category=Electronics" class="category-card">
+                    <img src="images/product6.jpg" alt="A smart watch" width="400" height="400">
+                    <span>Electronics</span>
+                </a>
+                <a href="products.html?category=Clothing" class="category-card">
+                    <img src="images/product3.jpg" alt="A T-shirt" width="400" height="400">
+                    <span>Clothing</span>
+                </a>
+                <a href="products.html?category=Household" class="category-card">
+                    <img src="images/product4.jpg" alt="A coffee mug" width="400" height="400">
+                    <span>Household</span>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Featured products</h2>
+            <div id="featured-products">
+                <p>Loading products...</p>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>Kitab Ghar - A Web Technologies course project</p>
+        <p>Everyday Store - A Web Technologies course project</p>
     </footer>
     <script src="js/cart.js"></script>
     <script src="js/home.js"></script>

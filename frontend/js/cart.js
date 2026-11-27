@@ -2,7 +2,7 @@
 
 // Read the cart saved in the browser, or return an empty list
 function getCart() {
-    const savedCart = localStorage.getItem("cart");
+    const savedCart = localStorage.getItem("storeCart");
     if (savedCart === null) {
         return [];
     }
@@ -11,49 +11,49 @@ function getCart() {
 
 // Save the cart in the browser, then update the number in the menu
 function saveCart(cart) {
-    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("storeCart", JSON.stringify(cart));
     updateCartCount();
 }
 
-// Add a book to the cart, or increase its quantity if it is already there
-function addToCart(book, quantity) {
+// Add a product to the cart, or increase its quantity if it is already there
+function addToCart(product, quantity) {
     const cart = getCart();
     let found = false;
     for (let i = 0; i < cart.length; i++) {
-        if (cart[i].id === book.id) {
+        if (cart[i].id === product.id) {
             cart[i].quantity = cart[i].quantity + quantity;
             found = true;
         }
     }
     if (found === false) {
         cart.push({
-            id: book.id,
-            title: book.title,
-            price: book.price,
-            image: book.image,
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
             quantity: quantity
         });
     }
     saveCart(cart);
 }
 
-// Remove one book from the cart
-function removeFromCart(bookId) {
+// Remove one product from the cart
+function removeFromCart(productId) {
     const cart = getCart();
     const newCart = [];
     for (let i = 0; i < cart.length; i++) {
-        if (cart[i].id !== bookId) {
+        if (cart[i].id !== productId) {
             newCart.push(cart[i]);
         }
     }
     saveCart(newCart);
 }
 
-// Change how many copies of one book are in the cart
-function changeQuantity(bookId, quantity) {
+// Change how many copies of one product are in the cart
+function changeQuantity(productId, quantity) {
     const cart = getCart();
     for (let i = 0; i < cart.length; i++) {
-        if (cart[i].id === bookId) {
+        if (cart[i].id === productId) {
             cart[i].quantity = quantity;
         }
     }
@@ -84,7 +84,7 @@ function readQuantity(text) {
     return quantity;
 }
 
-// Show the number of books in the cart next to "Cart" in the menu
+// Show the number of products in the cart next to "Cart" in the menu
 function updateCartCount() {
     const cart = getCart();
     let count = 0;
