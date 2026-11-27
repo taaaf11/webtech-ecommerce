@@ -1,17 +1,37 @@
 # This file is the Flask server: it serves the pages and sends product data.
 
 import json
+import os
 import sqlite3
 
 from flask import Flask, jsonify, redirect, request
 
-app = Flask(__name__, static_folder="frontend", static_url_path="")
-app.secret_key = "change-this-secret-key"
+from init_db import DATABASE_PATH, create_database
+
+app = Flask(__name__, static_folder="public", static_url_path="")
+# Use the SECRET_KEY setting if there is one (on Vercel), otherwise the text after it
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key")
+
+# Make the database if it does not exist yet. On Vercel it is missing when the site starts.
+if not os.path.exists(DATABASE_PATH):
+    create_database()
+
+
+# The SQL used to read products. It also works out two extra values:
+#   sale_price: the price after the discount, rounded down to whole dollars
+#   sold: how many of this product have been ordered so far
+PRODUCT_QUERY = """
+    SELECT products.*,
+        price * (100 - discount) / 100 AS sale_price,
+        (SELECT COALESCE(SUM(quantity), 0) FROM order_items
+         WHERE order_items.product_id = products.id) AS sold
+    FROM products
+"""
 
 
 # Open the database so that each row can be read by its column names
 def get_db_connection():
-    connection = sqlite3.connect("bookstore.db")
+    connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
     return connection
 
@@ -19,7 +39,7 @@ def get_db_connection():
 # Show the home page
 @app.route("/")
 def home():
-    return app.send_static_file("index.html")
+    return redirect("/index.html")
 
 
 # Send all products as JSON, or only one category if it is given in the URL
@@ -33,10 +53,10 @@ def get_products():
     connection = get_db_connection()
     if category:
         rows = connection.execute(
-            "SELECT * FROM products WHERE category = ?", (category,)
+            PRODUCT_QUERY + " WHERE category = ?", (category,)
         ).fetchall()
     else:
-        rows = connection.execute("SELECT * FROM products").fetchall()
+        rows = connection.execute(PRODUCT_QUERY).fetchall()
     connection.close()
 
     products = []
@@ -49,7 +69,7 @@ def get_products():
 @app.route("/api/products/<product_id>")
 def get_product(product_id):
     connection = get_db_connection()
-    row = connection.execute("SELECT * FROM products WHERE id = ?", (product_id,)).fetchone()
+    row = connection.execute(PRODUCT_QUERY + " WHERE id = ?", (product_id,)).fetchone()
     connection.close()
 
     if row is None:
@@ -78,24 +98,24 @@ def checkout():
 
     connection = get_db_connection()
 
-    # 4. Add up the total using the real prices from the database
+    # 4. Add up the total using the real sale prices from the database
     total = 0
     order_items = []
     for item in cart:
         product = connection.execute(
-            "SELECT price FROM products WHERE id = ?", (item["id"],)
+            PRODUCT_QUERY + " WHERE id = ?", (item["id"],)
         ).fetchone()
         if product is None or item["quantity"] < 1:
             connection.close()
             return "There is a problem with your cart.", 400
-        total = total + product["price"] * item["quantity"]
-        order_items.append((item["id"], item["quantity"], product["price"]))
+        total = total + product["sale_price"] * item["quantity"]
+        order_items.append((item["id"], item["quantity"], product["sale_price"]))
 
     # 5. Save the order, and then each product in it
     cursor = connection.execute(
         "INSERT INTO orders (customer_name, email, phone, address, total) "
         "VALUES (?, ?, ?, ?, ?)",
-        (customer_name, email, phone, address, total)
+        (customer_name, email, phone, address, total),
     )
     order_id = cursor.lastrowid
 
@@ -103,7 +123,7 @@ def checkout():
         connection.execute(
             "INSERT INTO order_items (order_id, product_id, quantity, price) "
             "VALUES (?, ?, ?, ?)",
-            (order_id, product_id, quantity, price)
+            (order_id, product_id, quantity, price),
         )
 
     # 6. Keep the changes and show the thank-you page

@@ -5,6 +5,7 @@ CREATE TABLE products (
     name        TEXT NOT NULL,
     description TEXT,
     price       INTEGER NOT NULL,      -- price in US dollars, whole number
+    discount    INTEGER NOT NULL DEFAULT 0,  -- percent off, 0 means no deal
     category    TEXT NOT NULL,         -- 'Books', 'Electronics', 'Clothing', 'Household'
     image       TEXT NOT NULL          -- file name inside frontend/images/
 );

@@ -20,7 +20,8 @@ function makeProductCard(product) {
             <img src="images/${product.image}" alt="${product.name}" width="400" height="400">
             <h3>${product.name}</h3>
             <p class="category">${product.category}</p>
-            <p class="price">USD ${product.price}</p>
+            ${makePriceLine(product)}
+            <p class="sold">${product.sold} sold</p>
             <a href="product.html?id=${product.id}" class="btn">View details</a>
         </div>
     `;

@@ -1,4 +1,13 @@
-// This file holds the shared shopping cart functions. Every page uses it.
+// This file holds the shared shopping cart functions and the price line. Every page uses it.
+
+// Make the price line of a product. With a deal, the old price is shown crossed out.
+function makePriceLine(product) {
+    if (product.discount > 0) {
+        return `<p class="price">USD ${product.sale_price} <del>USD ${product.price}</del>
+            <span class="deal-tag">${product.discount}% off</span></p>`;
+    }
+    return `<p class="price">USD ${product.price}</p>`;
+}
 
 // Read the cart saved in the browser, or return an empty list
 function getCart() {
@@ -22,6 +31,7 @@ function addToCart(product, quantity) {
     for (let i = 0; i < cart.length; i++) {
         if (cart[i].id === product.id) {
             cart[i].quantity = cart[i].quantity + quantity;
+            cart[i].price = product.sale_price;
             found = true;
         }
     }
@@ -29,7 +39,7 @@ function addToCart(product, quantity) {
         cart.push({
             id: product.id,
             name: product.name,
-            price: product.price,
+            price: product.sale_price,
             image: product.image,
             quantity: quantity
         });

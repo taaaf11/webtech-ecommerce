@@ -33,7 +33,8 @@ function showProduct(product) {
         <div class="product-info">
             <h2>${product.name}</h2>
             <p class="category">${product.category}</p>
-            <p class="price">USD ${product.price}</p>
+            ${makePriceLine(product)}
+            <p class="sold">${product.sold} sold</p>
             <p>${product.description}</p>
             <label for="quantity">Quantity</label>
             <input type="number" id="quantity" name="quantity" value="1" min="1">

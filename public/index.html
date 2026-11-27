@@ -1,4 +1,4 @@
-<!-- Home page: welcome banner, categories and featured products. -->
+<!-- Home page: moving deal banner, categories, hot deals and featured products. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,16 +23,15 @@
     </header>
 
     <main class="container page">
-        <section class="home-hero">
-            <div class="hero-text">
-                <h1>Everything you need, in one store</h1>
-                <p>Books, electronics, clothing and things for your home.</p>
-                <a href="products.html" class="btn">Shop now</a>
-            </div>
-            <div class="hero-images">
+        <section>
+            <h1 class="home-title">Everything you need, in one store</h1>
+            <!-- home.js changes the inside of this box every 4 seconds -->
+            <div id="banner-slide" class="deal-banner">
+                <div>
+                    <p class="banner-small">Books, electronics, clothing and things for your home.</p>
+                    <a href="products.html" class="btn">Shop now</a>
+                </div>
                 <img src="images/product2.jpg" alt="Wireless headphones" width="400" height="400">
-                <img src="images/product7.jpg" alt="Denim jacket" width="400" height="400">
-                <img src="images/product8.jpg" alt="Table lamp" width="400" height="400">
             </div>
         </section>
 
@@ -55,6 +54,13 @@
                     <img src="images/product4.jpg" alt="A coffee mug" width="400" height="400">
                     <span>Household</span>
                 </a>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Hot deals</h2>
+            <div id="deal-boxes">
+                <p>Loading deals...</p>
             </div>
         </section>
 

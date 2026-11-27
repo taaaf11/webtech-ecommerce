@@ -116,38 +116,87 @@ nav li {
     list-style: none;
 }
 
-/* ===== Home banner ===== */
-/* Two equal columns: text on the left, pictures on the right */
-.home-hero {
+/* ===== Moving deal banner ===== */
+.home-title {
+    text-align: center;
+}
+
+/* Two equal columns: deal text on the left, picture on the right */
+.deal-banner {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
     align-items: center;
-    background-color: #d7c9b8;
+    min-height: 420px;
+    padding: 40px 56px;
+    background-color: #4a342a;
+    color: #ffffff;
+    text-align: center;
     border-radius: 16px;
-    padding: 72px 40px;
 }
 
-.hero-text h1 {
-    font-size: 52px;
+.deal-banner img {
+    display: block;
+    width: 340px;
+    height: 340px;
+    margin: 0 auto;
+    border-radius: 16px;
 }
 
-.hero-text p {
-    margin-bottom: 24px;
-    font-size: 18px;
+.banner-small {
+    font-size: 26px;
 }
 
-/* Three equal columns, one for each picture */
-.hero-images {
+.banner-big {
+    margin-bottom: 0;
+    color: #f0b98d;
+    font-size: 84px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* ===== Deal boxes ===== */
+/* Three equal columns, one for each deal */
+#deal-boxes {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 16px;
+    gap: 24px;
 }
 
-.hero-images img {
+/* Inside a box: text takes the free space, the picture is 130px wide */
+.deal-box {
+    display: grid;
+    grid-template-columns: 1fr 130px;
+    gap: 12px;
+    align-items: center;
+    padding: 20px;
+    background-color: #eadfce;
+    border: 2px solid #eadfce;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.deal-box:hover {
+    border-color: #a75f37;
+}
+
+.deal-box img {
     width: 100%;
     height: auto;
-    border-radius: 12px;
+    border-radius: 8px;
+}
+
+.deal-box del {
+    margin-left: 6px;
+    font-weight: 500;
+}
+
+.deal-big {
+    margin-bottom: 4px;
+    color: #a75f37;
+    font-size: 36px;
+    line-height: 1.1;
 }
 
 /* ===== Categories on the home page ===== */
@@ -182,6 +231,19 @@ nav li {
 
 .category-card:hover img {
     border-color: #a75f37;
+}
+
+/* The category name looks like a wide button */
+.category-card span {
+    display: block;
+    padding: 12px;
+    background-color: #7d5a44;
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+.category-card:hover span {
+    background-color: #a75f37;
 }
 
 /* ===== Thank-you box ===== */
@@ -250,6 +312,28 @@ nav li {
 .price {
     color: #a75f37;
     font-weight: bold;
+}
+
+/* The old price, crossed out */
+.price del {
+    margin-left: 6px;
+    color: #7d5a44;
+    font-weight: 500;
+}
+
+.deal-tag {
+    margin-left: 6px;
+    padding: 2px 8px;
+    background-color: #a75f37;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.sold {
+    color: #7d5a44;
+    font-size: 14px;
 }
 
 /* ===== Product details page ===== */
